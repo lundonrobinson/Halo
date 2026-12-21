@@ -1,0 +1,4 @@
+/dist/
+*.exe
+*.res
+*.halo-backup

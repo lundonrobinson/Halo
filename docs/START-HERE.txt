@@ -1,0 +1,11 @@
+HALO - Claude usage widget for Windows
+
+1. Keep Halo.exe and halo-bridge.exe in the same folder.
+2. Run Halo.exe. A small widget appears at the top right.
+3. Click it, then OK, to connect Claude Code. Your settings are backed up.
+4. Send a message in Claude Code in a terminal. Your numbers appear with the reply.
+
+Right-click the widget or its tray icon for Start with Windows, Disconnect and Quit.
+
+Help and source code: https://github.com/lundonrobinson/Halo
+Not made, endorsed or supported by Anthropic.

@@ -1,0 +1,38 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: halo
+          path: dist
+      - name: Check the version and write the notes
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          test -f "dist/Halo-$version-windows-x64.zip"
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          awk -v v="$version" '/^## /{on=($2==v);next} on' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md
+          printf '\nTo install, download the zip, extract it and run `Halo.exe`. See the [README](https://github.com/%s#install).\n' "$GITHUB_REPOSITORY" >> notes.md
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/*.zip
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS.txt --verify-tag --title "Halo ${GITHUB_REF_NAME#v}" --notes-file notes.md

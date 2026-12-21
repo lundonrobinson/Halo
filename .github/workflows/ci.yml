@@ -1,0 +1,48 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Check formatting
+        shell: bash
+        run: test -z "$(gofmt -l . | tee /dev/stderr)"
+      - run: go vet ./...
+      - run: go test ./...
+      - name: Build
+        shell: pwsh
+        run: ./build.ps1
+      - name: Start it on Windows
+        shell: pwsh
+        run: ./tools/smoke.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: halo
+          path: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+            dist/smoke.png
+          if-no-files-found: error
+  portable:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: go test ./internal/...
+      - run: GOOS=windows go build ./...
