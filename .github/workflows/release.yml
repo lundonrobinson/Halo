@@ -29,7 +29,7 @@ jobs:
           awk -v v="$version" '/^## /{on=($2==v);next} on' CHANGELOG.md > notes.md
           grep -q '[^[:space:]]' notes.md
           printf '\nTo install, download the zip, extract it and run `Halo.exe`. See the [README](https://github.com/%s#install).\n' "$GITHUB_REPOSITORY" >> notes.md
-      - uses: actions/attest-build-provenance@v2
+      - uses: actions/attest-build-provenance@v4
         with:
           subject-path: dist/*.zip
       - name: Publish
