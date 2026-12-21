@@ -1,0 +1,40 @@
+name: Something is wrong
+description: Report a bug in Halo
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: A screenshot helps. Remove anything private first.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen?
+  - type: input
+    id: halo
+    attributes:
+      label: Halo version
+      description: Shown at the top of the right-click menu
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and display scale
+      placeholder: Windows 11 24H2, 150%
+    validations:
+      required: true
+  - type: input
+    id: claude
+    attributes:
+      label: Claude Code version
+      description: Run claude --version
+  - type: textarea
+    id: crash
+    attributes:
+      label: Crash log
+      description: If Halo closed by itself, paste the end of %LOCALAPPDATA%\Halo\crash.log
+      render: text

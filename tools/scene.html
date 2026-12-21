@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8">
+<!-- Hero, social card and state sheet. Filled in by tools/images.sh. -->
+<style>
+@font-face{font-family:Halo;src:local("DM Sans")}
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:640px;overflow:hidden;font-family:Halo,"DM Sans",sans-serif;color:#f4f5f8;position:relative;
+ background:radial-gradient(900px 620px at 88% 4%,#2b4a78 0,transparent 70%),radial-gradient(900px 700px at 62% 110%,#4a3a86 0,transparent 70%),radial-gradient(700px 520px at 0 0,#12343f 0,transparent 75%),#0d1018}
+h1{font-size:92px;font-weight:600;letter-spacing:-.035em;line-height:1}
+p{font-size:29px;line-height:1.36;color:#c3c8d6;margin-top:22px;text-wrap:balance}
+.t{position:absolute;left:72px;top:196px;width:500px}
+.t img{width:76px;margin-bottom:26px;display:block}
+.w{position:absolute;right:44px;top:64px;width:500px}
+.f{position:absolute;right:52px;bottom:74px;width:500px}
+.bar{position:absolute;left:0;right:0;bottom:0;height:62px;background:rgba(12,14,20,.72);border-top:1px solid rgba(255,255,255,.08)}
+.bar img{position:absolute;right:284px;top:13px;width:36px}
+.bar i{position:absolute;top:24px;height:14px;border-radius:7px;background:rgba(255,255,255,.2)}
+body.s{height:330px;background:#0d1018}
+.g{display:none}
+.s .t,.s .w,.s .f,.s .bar{display:none}
+.s .g{display:grid;grid-template-columns:repeat(4,1fr);padding:44px 22px;text-align:center}
+.g img.x{width:304px;margin:0 -4px}.g img.y{width:44px;margin-top:20px}
+.g b{display:block;font-size:21px;font-weight:500;margin-top:18px}
+</style>
+<div class="t"><img src="icon.png"><h1>Halo</h1><p>Your Claude usage limits, always in the corner of your screen.</p></div>
+<img class="w" src="widget-calm.png"><img class="f" src="flyout.png">
+<div class="bar"><img src="tray-calm.png"><i style="right:30px;width:74px"></i><i style="right:134px;width:26px"></i><i style="right:184px;width:26px"></i><i style="right:234px;width:26px"></i></div>
+<div class="g">
+<div><img class="x" src="widget-calm.png"><img class="y" src="tray-calm.png"><b>Under 75%</b></div>
+<div><img class="x" src="widget-amber.png"><img class="y" src="tray-amber.png"><b>From 75%</b></div>
+<div><img class="x" src="widget-red.png"><img class="y" src="tray-red.png"><b>From 90%</b></div>
+<div><img class="x" src="widget-new.png"><img class="y" src="tray-new.png"><b>Before setup</b></div></div>
+<script>if(location.hash=='#states')document.body.className='s'</script>

@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.ps1 text eol=lf
+docs/START-HERE.txt text eol=crlf
+*.png binary
+*.webp binary
+*.ico binary
+*.syso binary
+internal/draw/font_data.go linguist-generated
