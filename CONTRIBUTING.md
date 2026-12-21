@@ -40,6 +40,6 @@ llvm-cvtres /machine:x64 /out:rsrc_windows_amd64.syso halo.res
 ## Releasing
 
 1. Set the new version in `cmd/halo/main_windows.go` and `cmd/halo/halo.rc`, rebuild the resource, and add a `CHANGELOG.md` entry. A test checks that they agree.
-2. Merge to `main`, then push a tag such as `v1.0.1`. GitHub Actions tests, builds and publishes the release.
+2. Merge to `main`. Then open **Actions > Release** on GitHub and choose **Run workflow**. It tests, builds, creates the tag and publishes the release. Pushing a tag such as `v1.0.1` does the same.
 
 By contributing, you agree that your work is released under the [MIT licence](LICENSE).

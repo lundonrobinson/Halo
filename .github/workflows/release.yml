@@ -2,10 +2,12 @@ name: Release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch: # the Run workflow button: releases main and creates the tag
 permissions:
   contents: read
 jobs:
   test:
+    if: github.ref == 'refs/heads/main' || github.ref_type == 'tag'
     uses: ./.github/workflows/ci.yml
   publish:
     needs: test
@@ -23,7 +25,10 @@ jobs:
           path: dist
       - name: Check the version and write the notes
         run: |
-          version="${GITHUB_REF_NAME#v}"
+          version=$(sed -n 's/^const version = "\(.*\)"$/\1/p' cmd/halo/main_windows.go)
+          test -n "$version"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then test "$GITHUB_REF_NAME" = "v$version"; fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
           test -f "dist/Halo-$version-windows-x64.zip"
           (cd dist && sha256sum -c SHA256SUMS.txt)
           awk -v v="$version" '/^## /{on=($2==v);next} on' CHANGELOG.md > notes.md
@@ -35,4 +40,4 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/*.zip dist/SHA256SUMS.txt --verify-tag --title "Halo ${GITHUB_REF_NAME#v}" --notes-file notes.md
+        run: gh release create "v$VERSION" dist/*.zip dist/SHA256SUMS.txt --target "$GITHUB_SHA" --title "Halo $VERSION" --notes-file notes.md
