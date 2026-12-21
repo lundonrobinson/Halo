@@ -15,7 +15,7 @@ Halo is a tiny Windows widget that shows how much of your Claude session and wee
 - **Always in view.** A small pill that stays on top. Drag it anywhere and it snaps near screen edges.
 - **Live in the tray.** Close the widget and the tray icon keeps showing both limits.
 - **Tells you your pace.** Click for reset times and whether you will hit the session limit first.
-- **Light.** A native program with no browser engine and no dependencies. It redraws only when something changes.
+- **Light.** About 14 MB of private memory in our Windows test, with no browser engine. It redraws only when something changes.
 - **Private.** It makes no network requests and never reads your Claude login.
 
 <p align="center"><img src="docs/images/demo.webp" width="480" alt="The widget filling from 6% to 94%, turning amber, then red"></p>
